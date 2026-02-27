@@ -1,16 +1,13 @@
 {
-    "required": true,
-    "package": "dev.muon.bmcpalegardenpatcher.mixin",
-    "compatibilityLevel": "JAVA_17",
-    "refmap": "bmcpalegardenpatcher.refmap.json",
-    "plugin": "dev.muon.bmcpalegardenpatcher.BMCPaleGardenPatcherMixinPlugin",
-    "injectors": {
-        "defaultRequire": 1
-    },
-    "mixins": [
-        "ResourceLocationMixin"
-    ],
-    "client": [
-    ],
-    "minVersion": "0.8"
+  "required": true,
+  "package": "dev.muon.bmcpalegardenpatcher.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "bmcpalegardenpatcher.refmap.json",
+  "plugin": "dev.muon.bmcpalegardenpatcher.BMCPaleGardenPatcherMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": ["ResourceLocationMixin"],
+  "client": [],
+  "minVersion": "0.8"
 }

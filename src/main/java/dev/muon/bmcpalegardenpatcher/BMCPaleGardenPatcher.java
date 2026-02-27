@@ -1,8 +1,11 @@
 package dev.muon.bmcpalegardenpatcher;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.LoadingModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.neoforgespi.language.IModFileInfo;
+import net.neoforged.neoforgespi.language.IModInfo;
+import org.apache.maven.artifact.versioning.ArtifactVersion;
+import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,81 +22,69 @@ public class BMCPaleGardenPatcher {
     public static final Set<String> ACTIVE_NAMESPACES;
 
     static {
-        LoadingModList modList = FMLLoader.getLoadingModList();
+        LoadingModList modList = LoadingModList.get();
 
-        // DTKUPD -> PALE GARDEN (only if dtkupd is NOT loaded)
-        if (modList.getModFileById("dtkupd") == null) {
-            Map<String, String> dtkupdRemap = new HashMap<>();
-            dtkupdRemap.put("dtkupd:pale_garden", "palegarden:pale_garden");
-            dtkupdRemap.put("dtkupd:super_birch_biom", "minecraft:birch_forest");
-            dtkupdRemap.put("dtkupd:pale_oak_log", "palegarden:pale_log");
-            dtkupdRemap.put("dtkupd:syruped_pale_oak_log", "palegarden:pale_log");
-            dtkupdRemap.put("dtkupd:stripped_oak_wood_log", "palegarden:pale_log");
-            dtkupdRemap.put("dtkupd:pale_oak_wood", "palegarden:pale_wood");
-            dtkupdRemap.put("dtkupd:stripped_pale_oak_wood", "palegarden:pale_wood");
-            dtkupdRemap.put("dtkupd:pale_oak_leaves", "palegarden:pale_leaves");
-            dtkupdRemap.put("dtkupd:pale_heart", "palegarden:creaking_heart");
-            dtkupdRemap.put("dtkupd:pale_heart_active", "palegarden:creaking_heart");
-            dtkupdRemap.put("dtkupd:pale_oak_planks", "palegarden:pale_plank");
-            dtkupdRemap.put("dtkupd:pale_oak_button", "palegarden:pale_oak_button");
-            dtkupdRemap.put("dtkupd:pale_wood_door", "palegarden:pale_oak_door");
-            dtkupdRemap.put("dtkupd:pale_oak_fence", "palegarden:pale_oak_fence");
-            dtkupdRemap.put("dtkupd:pale_oak_fence_gate", "palegarden:pale_oak_fence_gate");
-            dtkupdRemap.put("dtkupd:pale_wood_trapdoor", "palegarden:pale_oak_trapdoor");
-            dtkupdRemap.put("dtkupd:pale_oak_stairs", "palegarden:pale_oak_stairs");
-            dtkupdRemap.put("dtkupd:pale_oak_slab", "palegarden:pale_oak_slab");
-            dtkupdRemap.put("dtkupd:pale_vine", "palegarden:pale_vine");
-            dtkupdRemap.put("dtkupd:pale_moss_carpet", "palegarden:pale_moss_carpet");
-            dtkupdRemap.put("dtkupd:pale_moss", "palegarden:pale_moss_block");
-            dtkupdRemap.put("dtkupd:green_birch_leaves", "minecraft:birch_leaves");
-
-            NAMESPACE_REMAPS.put("dtkupd", dtkupdRemap);
-            LOGGER.info("Loaded dtkupd remapping (dtkupd mod not present)");
-        }
-
-        // PALE GARDEN -> VANILLA BACKPORT (only if palegarden is NOT loaded)
-        if (modList.getModFileById("palegarden") == null) {
-            Map<String, String> palegardenRemap = new HashMap<>();
-            palegardenRemap.put("palegarden:pale_garden", "vanillabackport:pale_garden");
-            palegardenRemap.put("palegarden:pale_log", "vanillabackport:pale_oak_log");
-            palegardenRemap.put("palegarden:stripped_pale_log", "vanillabackport:stripped_pale_oak_log");
-            palegardenRemap.put("palegarden:pale_wood", "vanillabackport:pale_oak_wood");
-            palegardenRemap.put("palegarden:pale_leaves", "vanillabackport:pale_oak_leaves");
-            palegardenRemap.put("palegarden:creaking_heart", "vanillabackport:creaking_heart");
-            palegardenRemap.put("palegarden:pale_plank", "vanillabackport:pale_oak_planks");
-            palegardenRemap.put("palegarden:pale_oak_button", "vanillabackport:pale_oak_button");
-            palegardenRemap.put("palegarden:pale_oak_door", "vanillabackport:pale_oak_door");
-            palegardenRemap.put("palegarden:pale_oak_fence", "vanillabackport:pale_oak_fence");
-            palegardenRemap.put("palegarden:pale_oak_fence_gate", "vanillabackport:pale_oak_fence_gate");
-            palegardenRemap.put("palegarden:pale_wood_trapdoor", "vanillabackport:pale_oak_trapdoor");
-            palegardenRemap.put("palegarden:pale_oak_stairs", "vanillabackport:pale_oak_stairs");
-            palegardenRemap.put("palegarden:pale_oak_slab", "vanillabackport:pale_oak_slab");
-            palegardenRemap.put("palegarden:pale_vine", "vanillabackport:pale_hanging_moss");
-            palegardenRemap.put("palegarden:pale_moss_carpet", "vanillabackport:pale_moss_carpet");
-            palegardenRemap.put("palegarden:pale_moss_block", "vanillabackport:pale_moss_block");
-            palegardenRemap.put("palegarden:resin_block", "vanillabackport:resin_block");
-            palegardenRemap.put("palegarden:resin_bricks", "vanillabackport:resin_brick");
-            palegardenRemap.put("palegarden:resin_bricks_slab", "vanillabackport:resin_brick_slab");
-            palegardenRemap.put("palegarden:resin_brick_stairs", "vanillabackport:resin_brick_stairs");
-            palegardenRemap.put("palegarden:resin_brick_wall", "vanillabackport:resin_brick_wall");
-            palegardenRemap.put("palegarden:chiseled_resin_brick", "vanillabackport:chiseled_resin_bricks");
-            palegardenRemap.put("palegarden:eye_blossom", "vanillabackport:closed_eyeblossom");
-            palegardenRemap.put("palegarden:resin_clump", "vanillabackport:resin_clump");
-            palegardenRemap.put("palegarden:resin_brick", "vanillabackport:resin_bricks");
-            palegardenRemap.put("palegarden:creaking_spawn_egg", "vanillabackport:creaking_spawn_egg");
-            palegardenRemap.put("palegarden:creaking", "vanillabackport:creaking");
-
-            NAMESPACE_REMAPS.put("palegarden", palegardenRemap);
-            LOGGER.info("Loaded palegarden remapping (palegarden mod not present)");
-        }
-
-        // BIOMES WE'VE GONE (typo fix - only if mod IS loaded)
-        if (modList.getModFileById("biomeswevegone") != null) {
+        // BIOMES WE'VE GONE (typo fix - skyrise_vale→skyris_vale applied in 2.5.0)
+        if (isModLoadedWithMinVersion(modList, "biomeswevegone", "2.5.0")) {
             Map<String, String> bwgRemap = new HashMap<>();
             bwgRemap.put("biomeswevegone:skyrise_vale", "biomeswevegone:skyris_vale");
 
             NAMESPACE_REMAPS.put("biomeswevegone", bwgRemap);
-            LOGGER.info("Loaded biomeswevegone remapping (fixing typo)");
+            String bwgVersion = modList.getModFileById("biomeswevegone").getMods().get(0).getVersion().toString();
+            LOGGER.info("Loaded biomeswevegone remapping (fixing skyrise_vale typo), detected version {}", bwgVersion);
+        }
+
+        // WETLAND WHIMSY 1.x → 2.0 (only if wetland_whimsy >= 2.0.0 is loaded)
+        // Migrates old world/datapack refs to new names per 2.0 changelog
+        if (isModLoadedWithMinVersion(modList, "wetland_whimsy", "2.0.0")) {
+            Map<String, String> wwRemap = new HashMap<>();
+
+            // Limestone → Lemonstone
+            wwRemap.put("wetland_whimsy:limestone", "wetland_whimsy:lemonstone");
+            wwRemap.put("wetland_whimsy:polished_limestone", "wetland_whimsy:polished_lemonstone");
+            wwRemap.put("wetland_whimsy:limestone_bricks", "wetland_whimsy:lemonstone_bricks");
+            wwRemap.put("wetland_whimsy:limestone_stairs", "wetland_whimsy:lemonstone_stairs");
+            wwRemap.put("wetland_whimsy:polished_limestone_stairs", "wetland_whimsy:polished_lemonstone_stairs");
+            wwRemap.put("wetland_whimsy:limestone_brick_stairs", "wetland_whimsy:lemonstone_brick_stairs");
+            wwRemap.put("wetland_whimsy:limestone_slab", "wetland_whimsy:lemonstone_slab");
+            wwRemap.put("wetland_whimsy:polished_limestone_slab", "wetland_whimsy:polished_lemonstone_slab");
+            wwRemap.put("wetland_whimsy:limestone_brick_slab", "wetland_whimsy:lemonstone_brick_slab");
+            wwRemap.put("wetland_whimsy:limestone_wall", "wetland_whimsy:lemonstone_wall");
+            wwRemap.put("wetland_whimsy:polished_limestone_wall", "wetland_whimsy:polished_lemonstone_wall");
+            wwRemap.put("wetland_whimsy:limestone_brick_wall", "wetland_whimsy:lemonstone_brick_wall");
+            wwRemap.put("wetland_whimsy:limestone_pillar", "wetland_whimsy:lemonstone_pillar");
+            wwRemap.put("wetland_whimsy:limestone_brazier", "wetland_whimsy:lemonstone_brazier");
+            wwRemap.put("wetland_whimsy:limestone_blob_swamp", "wetland_whimsy:lemonstone_blob_swamp");
+            wwRemap.put("wetland_whimsy:limestone_blob_marsh", "wetland_whimsy:lemonstone_blob_marsh");
+
+            // Blemish → Filth
+            wwRemap.put("wetland_whimsy:blemish", "wetland_whimsy:filth");
+            wwRemap.put("wetland_whimsy:blemish_spawn_egg", "wetland_whimsy:filth_spawn_egg");
+            wwRemap.put("wetland_whimsy:blemish_rod", "wetland_whimsy:filth_rod");
+
+            // Bloodcap Mushrooms → Fellcap Mushrooms
+            wwRemap.put("wetland_whimsy:bloodcap_mushroom", "wetland_whimsy:fellcap_mushroom");
+            wwRemap.put("wetland_whimsy:bloodcap_mushroom_block", "wetland_whimsy:fellcap_mushroom_block");
+            wwRemap.put("wetland_whimsy:potted_bloodcap_mushroom", "wetland_whimsy:potted_fellcap_mushroom");
+            wwRemap.put("wetland_whimsy:bloodcap_spores", "wetland_whimsy:fellcap_spores");
+            wwRemap.put("wetland_whimsy:bloodcap_surface", "wetland_whimsy:fellcap_surface");
+            wwRemap.put("wetland_whimsy:bloodcap_immune", "wetland_whimsy:fellcap_immune");
+            wwRemap.put("wetland_whimsy:bloodcap_patch", "wetland_whimsy:fellcap_patch");
+            wwRemap.put("wetland_whimsy:bloodcap_patch_surface", "wetland_whimsy:fellcap_patch_surface");
+            wwRemap.put("wetland_whimsy:huge_bloodcap_mushroom", "wetland_whimsy:huge_fellcap_mushroom");
+
+            // Music Disc (consistent with vanilla music_disc_<name> format)
+            wwRemap.put("wetland_whimsy:disc", "wetland_whimsy:music_disc_nuke_the_swamps");
+
+            // Swamp Spider → Infected Spider
+            wwRemap.put("wetland_whimsy:swamp_spider", "wetland_whimsy:infected_spider");
+            wwRemap.put("wetland_whimsy:swamp_spider_spawn_egg", "wetland_whimsy:infected_spider_spawn_egg");
+            wwRemap.put("wetland_whimsy:swamp_spider_sheared", "wetland_whimsy:infected_spider_sheared");
+            wwRemap.put("wetland_whimsy:swamp_spider_shearing", "wetland_whimsy:infected_spider_shearing");
+
+            NAMESPACE_REMAPS.put("wetland_whimsy", wwRemap);
+            String wwVersion = modList.getModFileById("wetland_whimsy").getMods().get(0).getVersion().toString();
+            LOGGER.info("Loaded wetland_whimsy remapping (1.x → 2.0 migration), detected version {}", wwVersion);
         }
 
         // Store active namespaces as unmodifiable set for fast lookup
@@ -102,6 +93,19 @@ public class BMCPaleGardenPatcher {
 
     public BMCPaleGardenPatcher() {
         LOGGER.info("BMC Pale Garden Patcher initialized with {} active namespace(s)", ACTIVE_NAMESPACES.size());
+    }
+
+    /**
+     * Returns true if the mod is loaded and its version is >= minVersion.
+     * Uses LoadingModList (available at static init) for early mod-load phase.
+     */
+    private static boolean isModLoadedWithMinVersion(LoadingModList modList, String modId, String minVersion) {
+        IModFileInfo fileInfo = modList.getModFileById(modId);
+        if (fileInfo == null || fileInfo.getMods().isEmpty()) return false;
+        IModInfo modInfo = fileInfo.getMods().get(0);
+        ArtifactVersion version = modInfo.getVersion();
+        ArtifactVersion min = new DefaultArtifactVersion(minVersion);
+        return version.compareTo(min) >= 0;
     }
 
     public static String remapIdentifier(String id) {
